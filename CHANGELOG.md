@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09
+
+- Fixed target leakage in the engagement model: likes, comments and their ratios (which define `high_engagement`) are no longer features, and the train/test split is done by `video_id`. Random Forest ROC-AUC went from a misleading 1.0 to 0.858 on unseen videos.
+- Added `tag_count`, `publish_weekday` and `days_to_trend` features.
+- Unknown category IDs are mapped without a pandas dtype warning.
+- `format_number` supports billions and negative values.
+- Replaced deprecated `use_container_width` in the dashboard.
+- Added tests for cleaning, features, charts and number formatting; CI caches pip downloads.
+
 ## 2026-07-02
 
 - Organized the repository into data, notebooks, src, reports, screenshots, docs, and tests.
