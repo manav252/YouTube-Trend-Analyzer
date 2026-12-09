@@ -59,7 +59,9 @@ The app creates the following features:
 
 - `title_length`: number of characters in the video title
 - `publish_hour`: hour of day when the video was published
-- `publish_day`: weekday when the video was published
+- `publish_day` / `publish_weekday`: weekday when the video was published
+- `tag_count`: number of tags on the video
+- `days_to_trend`: days between upload and the trending date
 - `engagement_rate`: `(likes + comment_count) / views`
 - `like_ratio`: `likes / views`
 - `comment_ratio`: `comment_count / views`
@@ -71,7 +73,7 @@ The app creates the following features:
 - Views follow a long-tail pattern, where a small number of videos collect very large audiences.
 - Likes and comments are strongly related to views, but engagement ratios help compare videos more fairly across different audience sizes.
 - Publishing hour can be used as an additional behavioral feature, but engagement is usually driven more by category and audience response.
-- Random Forest provides interpretable feature importance for understanding which metrics contribute most to high engagement.
+- Random Forest feature importance shows that view count, category, title length and tag count carry the most signal once likes and comments are excluded.
 
 More details are available in [`reports/insights.md`](reports/insights.md).
 
@@ -79,7 +81,9 @@ More details are available in [`reports/insights.md`](reports/insights.md).
 
 The machine learning section classifies `high_engagement`, where a video is labeled 1 when its engagement rate is above the median.
 
-This is not a pre-upload or pre-trending prediction model because the current features include post-publication metrics such as views, likes, and comments. To build a true trending predictor, the dataset would need both trending and non-trending videos plus pre-publication or early-publication features.
+Because the target is computed from likes, comments and views, likes, comments and their ratios are not used as features: they would let the model recompute the label (an earlier version did, and scored a ROC-AUC of 1.0). The model uses view count plus video metadata: title length, tag count, publish hour and weekday, days to trend, category, and whether comments or ratings are disabled. The train/test split is done by `video_id`, so a video that trended on several days never appears in both sets.
+
+This is still not a pre-upload trending predictor: views are only known after publication, and the dataset contains only videos that did trend.
 
 Models used:
 

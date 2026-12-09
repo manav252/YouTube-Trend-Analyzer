@@ -4,7 +4,7 @@
 - Views show a long-tail distribution, meaning most videos receive moderate views while a few go extremely viral.
 - Engagement ratios give a fairer comparison than raw likes or raw comments.
 - Upload hour and upload day provide useful behavioral context but should not be treated as causal without additional data.
-- Random Forest feature importance shows that engagement ratios and audience response metrics are strongest for classifying high-engagement trending videos.
+- With likes and comments excluded (they define the target), Random Forest reaches a ROC-AUC of about 0.86. View count, category, title length and tag count are the most important features.
 
 ## Limitation
 

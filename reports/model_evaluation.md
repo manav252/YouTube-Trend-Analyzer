@@ -13,12 +13,14 @@ Classify whether an already-trending YouTube video has high engagement, where `h
 
 | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Logistic Regression | 0.986 | 1.000 | 0.971 | 0.985 | 1.000 |
-| Random Forest | 0.993 | 0.997 | 0.988 | 0.993 | 1.000 |
+| Logistic Regression | 0.646 | 0.652 | 0.608 | 0.629 | 0.696 |
+| Random Forest | 0.774 | 0.797 | 0.730 | 0.762 | 0.858 |
 
 ## Interpretation
 
-Both models perform strongly because post-publication engagement metrics such as views, likes, and comments are highly informative. This makes the model useful as an engagement classifier, not as a pre-upload trending predictor.
+An earlier version used likes, comments and their ratios as features. Since `high_engagement` is computed from exactly those values, both models scored a ROC-AUC of 1.0 by recomputing the label. Those features are now excluded, and the split is done by `video_id` so repeated trending days of a video cannot appear in both sets.
+
+With view count and metadata only (title length, tag count, publish hour and weekday, days to trend, category, comments/ratings disabled), Random Forest clearly beats the linear baseline, which suggests the relationships are non-linear. View count, category, title length and tag count are the most important features.
 
 ## Limitation
 
