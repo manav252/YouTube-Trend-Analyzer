@@ -10,21 +10,25 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 
+# The target is defined from (likes + comment_count) / views, so likes, comments and
+# their ratios would leak the answer. Only view count and video metadata are used.
 FEATURE_COLUMNS = [
     "views",
-    "likes",
-    "comment_count",
-    "dislikes",
     "title_length",
+    "tag_count",
     "publish_hour",
-    "like_ratio",
-    "comment_ratio",
+    "publish_weekday",
+    "days_to_trend",
+    "category_id",
+    "comments_disabled",
+    "ratings_disabled",
 ]
+TARGET_SOURCE_COLUMNS = {"likes", "comment_count", "engagement_rate", "like_ratio", "comment_ratio"}
 
 
 def _score_model(model_name: str, y_true, y_pred, y_probability) -> dict:
@@ -39,16 +43,27 @@ def _score_model(model_name: str, y_true, y_pred, y_probability) -> dict:
     }
 
 
+def split_by_video(df: pd.DataFrame, test_size: float = 0.25, random_state: int = 42):
+    """Return train/test row positions with every video_id on one side only.
+
+    A video can trend on several days, so a plain row split would put the same
+    video in both sets and overstate test performance.
+    """
+    groups = df["video_id"] if "video_id" in df.columns else df.index
+    splitter = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=random_state)
+    return next(splitter.split(df, groups=groups))
+
+
 def train_engagement_models(df: pd.DataFrame) -> dict:
     """Train Logistic Regression and Random Forest to predict high engagement."""
     model_df = df.dropna(subset=FEATURE_COLUMNS + ["high_engagement"]).copy()
 
-    X = model_df[FEATURE_COLUMNS]
+    X = model_df[FEATURE_COLUMNS].astype(float)
     y = model_df["high_engagement"]
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.25, random_state=42, stratify=y
-    )
+    train_idx, test_idx = split_by_video(model_df)
+    X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
+    y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
 
     logistic_model = Pipeline(
         steps=[

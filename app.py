@@ -6,7 +6,7 @@ from src.data_processing import load_clean_featured_data
 from src.ml_model import train_engagement_models
 
 
-MODEL_CACHE_VERSION = "engagement-model-v2"
+MODEL_CACHE_VERSION = "engagement-model-v3"
 
 
 st.set_page_config(
@@ -400,9 +400,9 @@ with ml_tab:
         "its engagement rate is above the dataset median."
     )
     st.warning(
-        "This is not a pre-publish trend predictor. Features such as views, likes, "
-        "and comments are available only after a video receives audience activity, "
-        "so the model is best understood as an engagement analysis/classification model."
+        "This is not a pre-publish trend predictor. Likes and comments are left out "
+        "because the target is computed from them; the model uses view count and video "
+        "metadata, and the test set contains only videos not seen during training."
     )
 
     model_results = get_model_results(df, MODEL_CACHE_VERSION)
