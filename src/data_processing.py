@@ -65,6 +65,13 @@ def clean_data(df: pd.DataFrame, category_mapping: dict[int, str]) -> pd.DataFra
     return cleaned_df
 
 
+def count_tags(tags: str) -> int:
+    """Count tags in the dataset's pipe-separated format; "[none]" means no tags."""
+    if not tags or tags == "[none]":
+        return 0
+    return len([tag for tag in tags.split("|") if tag.strip('" ')])
+
+
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
     """Create portfolio-friendly features for analysis and modeling."""
     featured_df = df.copy()
@@ -72,6 +79,14 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     featured_df["title_length"] = featured_df["title"].str.len()
     featured_df["publish_hour"] = featured_df["publish_time"].dt.hour.fillna(0).astype(int)
     featured_df["publish_day"] = featured_df["publish_time"].dt.day_name().fillna("Unknown")
+    featured_df["publish_weekday"] = featured_df["publish_time"].dt.day_of_week.fillna(0).astype(int)
+    featured_df["tag_count"] = featured_df["tags"].map(count_tags)
+
+    # Days between upload and the trending date (both are calendar dates).
+    publish_date = featured_df["publish_time"].dt.tz_localize(None).dt.normalize()
+    featured_df["days_to_trend"] = (
+        (featured_df["trending_date"] - publish_date).dt.days.clip(lower=0).fillna(0).astype(int)
+    )
 
     # Avoid division by zero by replacing 0 views with NaN, then filling ratios with 0.
     safe_views = featured_df["views"].replace(0, np.nan)

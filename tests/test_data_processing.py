@@ -25,3 +25,19 @@ def test_engagement_features_are_non_negative():
     assert (df["engagement_rate"] >= 0).all()
     assert (df["like_ratio"] >= 0).all()
     assert (df["comment_ratio"] >= 0).all()
+
+
+def test_count_tags_handles_none_and_quotes():
+    from src.data_processing import count_tags
+
+    assert count_tags("[none]") == 0
+    assert count_tags("") == 0
+    assert count_tags('comedy|"funny video"|"gujju"') == 3
+
+
+def test_metadata_features_are_sensible():
+    df = load_clean_featured_data()
+
+    assert (df["tag_count"] >= 0).all()
+    assert (df["days_to_trend"] >= 0).all()
+    assert df["publish_weekday"].between(0, 6).all()
