@@ -53,8 +53,9 @@ def clean_data(df: pd.DataFrame, category_mapping: dict[int, str]) -> pd.DataFra
         cleaned_df[column] = cleaned_df[column].clip(lower=0)
 
     cleaned_df["category_id"] = cleaned_df["category_id"].astype(int)
-    cleaned_df["category_name"] = cleaned_df["category_id"].map(category_mapping)
-    cleaned_df["category_name"] = cleaned_df["category_name"].fillna("Unknown")
+    cleaned_df["category_name"] = cleaned_df["category_id"].map(
+        lambda category_id: category_mapping.get(category_id, "Unknown")
+    )
 
     # The original trending_date format is YY.DD.MM, for example 17.14.11.
     cleaned_df["trending_date"] = pd.to_datetime(
