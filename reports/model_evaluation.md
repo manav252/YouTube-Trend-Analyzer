@@ -13,8 +13,10 @@ Classify whether an already-trending YouTube video has high engagement, where `h
 
 | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Logistic Regression | 0.646 | 0.652 | 0.608 | 0.629 | 0.696 |
-| Random Forest | 0.774 | 0.797 | 0.730 | 0.762 | 0.858 |
+| Logistic Regression | 0.639 | 0.641 | 0.610 | 0.625 | 0.691 |
+| Random Forest | 0.784 | 0.806 | 0.742 | 0.773 | 0.862 |
+
+Publish hour and weekday are taken in Indian time (Asia/Kolkata), where the videos' audience is.
 
 ## Interpretation
 

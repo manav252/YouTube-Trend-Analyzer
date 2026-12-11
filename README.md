@@ -58,7 +58,7 @@ The project includes cleaning steps in `src/data_processing.py`:
 The app creates the following features:
 
 - `title_length`: number of characters in the video title
-- `publish_hour`: hour of day when the video was published
+- `publish_hour`: hour of day when the video was published, in Indian time (the raw `publish_time` is UTC)
 - `publish_day` / `publish_weekday`: weekday when the video was published
 - `tag_count`: number of tags on the video
 - `days_to_trend`: days between upload and the trending date

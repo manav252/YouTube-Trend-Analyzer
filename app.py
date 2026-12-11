@@ -6,7 +6,7 @@ from src.data_processing import load_clean_featured_data
 from src.ml_model import train_engagement_models
 
 
-MODEL_CACHE_VERSION = "engagement-model-v3"
+MODEL_CACHE_VERSION = "engagement-model-v4"
 
 
 st.set_page_config(

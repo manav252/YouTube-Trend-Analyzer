@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11
+
+- Publish hour, day and weekday are now read in Indian time (Asia/Kolkata) instead of UTC, which put a 9 pm upload at 3 pm and early-morning uploads on the previous day. Random Forest ROC-AUC is now 0.862.
+
 ## 2026-12-09
 
 - Fixed target leakage in the engagement model: likes, comments and their ratios (which define `high_engagement`) are no longer features, and the train/test split is done by `video_id`. Random Forest ROC-AUC went from a misleading 1.0 to 0.858 on unseen videos.

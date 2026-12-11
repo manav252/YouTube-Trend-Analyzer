@@ -10,6 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 DEFAULT_VIDEO_PATH = DATA_DIR / "INvideos_small.csv"
 DEFAULT_CATEGORY_PATH = DATA_DIR / "IN_category_id.json"
+LOCAL_TIMEZONE = "Asia/Kolkata"
 
 
 def load_category_mapping(category_path: Path = DEFAULT_CATEGORY_PATH) -> dict[int, str]:
@@ -78,9 +79,13 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     featured_df = df.copy()
 
     featured_df["title_length"] = featured_df["title"].str.len()
-    featured_df["publish_hour"] = featured_df["publish_time"].dt.hour.fillna(0).astype(int)
-    featured_df["publish_day"] = featured_df["publish_time"].dt.day_name().fillna("Unknown")
-    featured_df["publish_weekday"] = featured_df["publish_time"].dt.day_of_week.fillna(0).astype(int)
+    # publish_time is stored in UTC; this is the India dataset, so hours and days are read in
+    # Indian time (UTC+5:30). In UTC a 9 pm upload shows as 3 pm, and anything uploaded before
+    # 5:30 am lands on the previous day.
+    local_time = featured_df["publish_time"].dt.tz_convert(LOCAL_TIMEZONE)
+    featured_df["publish_hour"] = local_time.dt.hour.fillna(0).astype(int)
+    featured_df["publish_day"] = local_time.dt.day_name().fillna("Unknown")
+    featured_df["publish_weekday"] = local_time.dt.day_of_week.fillna(0).astype(int)
     featured_df["tag_count"] = featured_df["tags"].map(count_tags)
 
     # Days between upload and the trending date (both are calendar dates).

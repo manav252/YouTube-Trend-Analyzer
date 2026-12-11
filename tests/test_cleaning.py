@@ -49,3 +49,15 @@ def test_charts_build_from_clean_data():
     category_chart = category_trending_count_chart(df)
     assert set(category_chart.data[0].y) == {"Entertainment", "Unknown"}
     assert views_distribution_chart(df).data
+
+
+def test_publish_hour_and_day_are_in_indian_time():
+    df = add_features(clean_data(_raw(), {}))
+
+    # 10:00 UTC is 15:30 IST, same day.
+    assert df["publish_hour"].iloc[0] == 15
+    assert df["publish_day"].iloc[0] == "Monday"
+    # 23:00 UTC on Tuesday 30 Jan is 04:30 IST on Wednesday 31 Jan.
+    assert df["publish_hour"].iloc[1] == 4
+    assert df["publish_day"].iloc[1] == "Wednesday"
+    assert df["publish_weekday"].iloc[1] == 2
