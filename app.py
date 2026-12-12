@@ -7,7 +7,7 @@ from src.ml_model import train_engagement_models
 from src.utils import format_number
 
 
-MODEL_CACHE_VERSION = "engagement-model-v4"
+MODEL_CACHE_VERSION = "engagement-model-v5"
 
 
 st.set_page_config(

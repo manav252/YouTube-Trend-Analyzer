@@ -61,3 +61,12 @@ def test_publish_hour_and_day_are_in_indian_time():
     assert df["publish_hour"].iloc[1] == 4
     assert df["publish_day"].iloc[1] == "Wednesday"
     assert df["publish_weekday"].iloc[1] == 2
+
+
+def test_days_to_trend_counts_from_the_indian_upload_date():
+    # 23:00 UTC on 30 Jan is 04:30 on 31 Jan in India; it trended on 1 Feb (India).
+    df = add_features(clean_data(_raw(), {}))
+    late_upload = df[df["video_id"] == "b"].iloc[0]
+
+    assert late_upload["publish_day"] == "Wednesday"
+    assert late_upload["days_to_trend"] == 1

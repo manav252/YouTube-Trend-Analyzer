@@ -88,8 +88,10 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     featured_df["publish_weekday"] = local_time.dt.day_of_week.fillna(0).astype(int)
     featured_df["tag_count"] = featured_df["tags"].map(count_tags)
 
-    # Days between upload and the trending date (both are calendar dates).
-    publish_date = featured_df["publish_time"].dt.tz_localize(None).dt.normalize()
+    # Days between upload and the trending date. trending_date is an Indian calendar date,
+    # so the upload date is taken in Indian time too; a 1 am IST upload is still the
+    # previous day in UTC.
+    publish_date = local_time.dt.tz_localize(None).dt.normalize()
     featured_df["days_to_trend"] = (
         (featured_df["trending_date"] - publish_date).dt.days.clip(lower=0).fillna(0).astype(int)
     )
