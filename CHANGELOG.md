@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12
+
+- Days to trend is now counted from the upload date in Indian time, like publish hour and day; uploads between midnight and 5:30 am IST were getting an extra day. Random Forest ROC-AUC is now 0.860.
+- Large numbers no longer show as "1000.0K" when rounding reaches the next unit, and the dashboard uses the shared `format_number` (which also handles billions).
+
 ## 2026-12-11
 
 - Publish hour, day and weekday are now read in Indian time (Asia/Kolkata) instead of UTC, which put a 9 pm upload at 3 pm and early-morning uploads on the previous day. Random Forest ROC-AUC is now 0.862.
