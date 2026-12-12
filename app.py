@@ -4,6 +4,7 @@ import streamlit as st
 
 from src.data_processing import load_clean_featured_data
 from src.ml_model import train_engagement_models
+from src.utils import format_number
 
 
 MODEL_CACHE_VERSION = "engagement-model-v4"
@@ -26,17 +27,6 @@ def get_data() -> pd.DataFrame:
 def get_model_results(df: pd.DataFrame, cache_version: str) -> dict:
     """Train engagement prediction models once and reuse the results."""
     return train_engagement_models(df)
-
-
-def format_number(value: float) -> str:
-    """Show large dashboard numbers in a readable way."""
-    if pd.isna(value):
-        return "0"
-    if value >= 1_000_000:
-        return f"{value / 1_000_000:.1f}M"
-    if value >= 1_000:
-        return f"{value / 1_000:.1f}K"
-    return f"{value:.0f}"
 
 
 def format_metric_columns(metric_df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
