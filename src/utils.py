@@ -5,7 +5,15 @@ def format_number(value: float) -> str:
     """Format large numbers for dashboard KPI cards, e.g. 1.2K, 3.4M, 1.1B."""
     if pd.isna(value):
         return "0"
-    for threshold, suffix in ((1_000_000_000, "B"), (1_000_000, "M"), (1_000, "K")):
-        if abs(value) >= threshold:
-            return f"{value / threshold:.1f}{suffix}"
-    return f"{value:.0f}"
+    suffixes = ["", "K", "M", "B"]
+    scaled, unit = float(value), 0
+    while abs(scaled) >= 1000 and unit < len(suffixes) - 1:
+        scaled /= 1000
+        unit += 1
+    text = f"{scaled:.{1 if unit else 0}f}"
+    # Rounding can reach 1000 (999,960 -> "1000.0K"); move up a unit instead.
+    if abs(float(text)) >= 1000 and unit < len(suffixes) - 1:
+        scaled /= 1000
+        unit += 1
+        text = f"{scaled:.1f}"
+    return f"{text}{suffixes[unit]}"

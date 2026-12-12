@@ -13,3 +13,12 @@ def test_format_number_suffixes():
 def test_format_number_handles_missing_and_negative():
     assert format_number(math.nan) == "0"
     assert format_number(-12_000) == "-12.0K"
+
+
+def test_format_number_moves_up_a_unit_when_rounding_reaches_1000():
+    assert format_number(999.4) == "999"
+    assert format_number(999.6) == "1.0K"
+    assert format_number(999_949) == "999.9K"
+    assert format_number(999_960) == "1.0M"
+    assert format_number(-999_960) == "-1.0M"
+    assert format_number(999_960_000) == "1.0B"
