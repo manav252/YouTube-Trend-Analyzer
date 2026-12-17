@@ -5,11 +5,11 @@ from plotly.graph_objects import Figure
 
 def category_trending_count_chart(df: pd.DataFrame) -> Figure:
     """Build a category-wise trending-count bar chart."""
+    # A video has a row for each day it trends; count it once.
     category_count = (
-        df["category_name"]
-        .value_counts()
+        df.groupby("category_name")["video_id"]
+        .nunique()
         .reset_index(name="trending_count")
-        .rename(columns={"index": "category_name"})
     )
     return px.bar(
         category_count,

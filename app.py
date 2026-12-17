@@ -117,10 +117,9 @@ with overview_tab:
     with left_col:
         st.subheader("Category-wise Trending Count")
         category_count = (
-            filtered_df["category_name"]
-            .value_counts()
+            filtered_df.groupby("category_name")["video_id"]
+            .nunique()
             .reset_index(name="trending_count")
-            .rename(columns={"index": "category_name"})
         )
         fig_category = px.bar(
             category_count,
@@ -152,7 +151,7 @@ with overview_tab:
     st.subheader("Top Channels by Trending Count")
     top_channels = (
         filtered_df.groupby("channel_title", as_index=False)
-        .agg(trending_count=("video_id", "count"), avg_views=("views", "mean"))
+        .agg(trending_count=("video_id", "nunique"), avg_views=("views", "mean"))
         .sort_values("trending_count", ascending=False)
         .head(15)
     )

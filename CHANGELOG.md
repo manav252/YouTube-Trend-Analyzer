@@ -2,7 +2,7 @@
 
 ## 2026-12-17
 
-- The Trending Videos KPI counts distinct videos (7.3K) instead of rows (9,680); a video has one row for each day it trends.
+- The Trending Videos KPI, the category chart and Top Channels count distinct videos instead of rows: a video has one row for each day it trends, so the KPI showed 9,680 for about 7,300 videos.
 
 ## 2026-12-12
 

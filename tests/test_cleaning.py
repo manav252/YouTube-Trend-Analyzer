@@ -70,3 +70,14 @@ def test_days_to_trend_counts_from_the_indian_upload_date():
 
     assert late_upload["publish_day"] == "Wednesday"
     assert late_upload["days_to_trend"] == 1
+
+
+def test_category_chart_counts_a_video_once_across_trending_days():
+    df = pd.DataFrame(
+        {
+            "video_id": ["a", "a", "a", "b"],
+            "category_name": ["Music", "Music", "Music", "Music"],
+        }
+    )
+    chart = category_trending_count_chart(df)
+    assert list(chart.data[0].x) == [2]
