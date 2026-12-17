@@ -4,7 +4,7 @@ import streamlit as st
 
 from src.data_processing import load_clean_featured_data
 from src.ml_model import train_engagement_models
-from src.utils import format_number
+from src.utils import count_videos, format_number
 
 
 MODEL_CACHE_VERSION = "engagement-model-v5"
@@ -85,13 +85,17 @@ if filtered_df.empty:
     st.stop()
 
 # ------------------ KPIS ------------------
-total_videos = len(filtered_df)
+total_videos = count_videos(filtered_df)
 average_views = filtered_df["views"].mean()
 average_engagement = filtered_df["engagement_rate"].mean() * 100
 unique_channels = filtered_df["channel_title"].nunique()
 
 kpi_1, kpi_2, kpi_3, kpi_4 = st.columns(4)
-kpi_1.metric("Trending Videos", format_number(total_videos))
+kpi_1.metric(
+    "Trending Videos",
+    format_number(total_videos),
+    help=f"Distinct videos. The data has {len(filtered_df):,} rows because a video gets one for each day it trends.",
+)
 kpi_2.metric("Average Views", format_number(average_views))
 kpi_3.metric("Avg Engagement Rate", f"{average_engagement:.2f}%")
 kpi_4.metric("Unique Channels", format_number(unique_channels))

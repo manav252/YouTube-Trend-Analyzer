@@ -17,3 +17,10 @@ def format_number(value: float) -> str:
         unit += 1
         text = f"{scaled:.1f}"
     return f"{text}{suffixes[unit]}"
+
+
+def count_videos(df: pd.DataFrame) -> int:
+    """Number of distinct videos. A video trends on several days and has a row for each."""
+    if "video_id" in df.columns:
+        return int(df["video_id"].nunique())
+    return len(df)

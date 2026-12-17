@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- The Trending Videos KPI counts distinct videos (7.3K) instead of rows (9,680); a video has one row for each day it trends.
+
 ## 2026-12-12
 
 - Days to trend is now counted from the upload date in Indian time, like publish hour and day; uploads between midnight and 5:30 am IST were getting an extra day. Random Forest ROC-AUC is now 0.860.

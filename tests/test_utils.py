@@ -1,6 +1,8 @@
 import math
 
-from src.utils import format_number
+import pandas as pd
+
+from src.utils import count_videos, format_number
 
 
 def test_format_number_suffixes():
@@ -22,3 +24,9 @@ def test_format_number_moves_up_a_unit_when_rounding_reaches_1000():
     assert format_number(999_960) == "1.0M"
     assert format_number(-999_960) == "-1.0M"
     assert format_number(999_960_000) == "1.0B"
+
+
+def test_count_videos_counts_each_video_once():
+    rows = pd.DataFrame({"video_id": ["a", "a", "b", "c", "c", "c"]})
+    assert count_videos(rows) == 3
+    assert count_videos(pd.DataFrame({"views": [1, 2]})) == 2
